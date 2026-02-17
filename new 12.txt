@@ -1,0 +1,175 @@
+Option Explicit
+
+'=========================================================
+' CreateEHSStrategyDeck
+' Simple version – no custom formatting or theme logic
+'=========================================================
+Public Sub CreateEHSStrategyDeck()
+
+    Dim pptApp As PowerPoint.Application
+    Dim pptPres As PowerPoint.Presentation
+    Dim sld As PowerPoint.Slide
+    
+    ' Try to attach to existing PowerPoint instance
+    On Error Resume Next
+    Set pptApp = GetObject(, "PowerPoint.Application")
+    On Error GoTo 0
+    
+    If pptApp Is Nothing Then
+        Set pptApp = CreateObject("PowerPoint.Application")
+    End If
+    
+    pptApp.Visible = True
+    Set pptPres = pptApp.Presentations.Add
+    
+    '=====================================================
+    ' Slide 1: Title
+    '=====================================================
+    Set sld = pptPres.Slides.Add(1, ppLayoutTitle)
+    sld.Shapes.Title.TextFrame.TextRange.Text = "2026 EHS Program Strategy"
+    sld.Shapes.Placeholders(2).TextFrame.TextRange.Text = _
+        "Aligning RES, CBRE, and Enterprise EHS for compliance, clarity, and measurable outcomes"
+    
+    '=====================================================
+    ' Remaining Slides (Title + Content layout)
+    '=====================================================
+    
+    AddBulletsSlide pptPres, 2, _
+        "Program Objectives (This Year)", _
+        Array( _
+            "Clarify ownership across RES, CBRE, and Enterprise EHS (scope + accountability)", _
+            "Close compliance gaps tied to the SOW and regulatory requirements", _
+            "Standardize risk visibility, reporting, and escalation", _
+            "Deliver measurable performance improvements (MBOs/KPIs) while managing budget and FM bandwidth" _
+        )
+        
+    AddBulletsSlide pptPres, 3, _
+        "Stakeholder Roles & Responsibilities (High Level)", _
+        Array( _
+            "RES (Client / Contract Owner): governance, budget oversight, scope decisions, escalation point, performance management", _
+            "CBRE (Service Provider / Executor): deliver SOW requirements, site-level compliance execution, incident/RCA, risk register upkeep, reporting", _
+            "Enterprise EHS (Policy Owner): enterprise standards, regulatory interpretation, audit expectations, critical risk escalation authority" _
+        )
+        
+    AddBulletsSlide pptPres, 4, _
+        "SOW: Core Compliance Requirements (Non-Negotiables)", _
+        Array( _
+            "Risk Register with continuous monitoring and documented mitigation", _
+            "Formal incident investigation + root cause analysis + corrective actions", _
+            "Regulatory monitoring / change impact assessment / compliance strategy alignment", _
+            "Training compliance for CBRE staff and contractors (OSHA 10/30, PPE, HazCom, BBP as applicable)", _
+            "Annual comprehensive compliance review (OCP) + deficiency list + costed corrective recommendations", _
+            "Emergency Response Team (ERT) participation, training, and annual drills (per Client policy and local rules)", _
+            "Waste program support per site requirements; records available on request; monthly reporting" _
+        )
+        
+    AddBulletsSlide pptPres, 5, _
+        "Current State: Delivery vs. Contracted Expectations", _
+        Array( _
+            "Delivered / Operating: contractor management, incidents (CBRE/vendor), fire prevention & systems support, general compliance activities", _
+            "In Progress / Inconsistent: HSE committees, risk assessments, universal waste processes (varies by site)", _
+            "Not Consistently Implemented (Key Gaps): ERT program stand-up & documentation; regulated waste management alignment; centralized risk register visibility", _
+            "Primary impact: reduced audit defensibility, inconsistent site execution, unclear ownership, and preventable risk exposure" _
+        )
+        
+    AddBulletsSlide pptPres, 6, _
+        "Constraints & Considerations", _
+        Array( _
+            "FM bandwidth varies by site; changes to scope may require operational backfill or third-party support", _
+            "Budget discipline: any scope change must be tied to risk reduction and measurable outcomes", _
+            "Regulatory complexity across jurisdictions and patient-facing environments increases compliance burden", _
+            "Ambiguity between 'support' vs. 'own' language can cause gaps unless governance is explicit" _
+        )
+        
+    AddBulletsSlide pptPres, 7, _
+        "2026 Strategy: Governance Reset", _
+        Array( _
+            "Create a signed Scope Clarification Matrix (In Scope / Shared / Out of Scope) with decision owners", _
+            "Reset Safety Steering Committee: monthly cadence, standard agenda, action log, and metric review", _
+            "Define escalation path for critical incidents and high-risk compliance gaps", _
+            "Formalize documentation expectations: risk register, training records, incident RCA, and OCP outputs" _
+        )
+        
+    AddBulletsSlide pptPres, 8, _
+        "2026 Strategy: Standardized Reporting & Dashboard", _
+        Array( _
+            "Quarterly portfolio dashboard with consistent definitions and thresholds", _
+            "Core metrics: OCP completion, high-risk findings aging, training compliance %, incident trends, ERT drill completion, waste compliance status", _
+            "Use risk tiering (Tier 1 patient-facing/high complexity) to prioritize resources", _
+            "Tie reporting to decisions: remediation funding, staffing adjustments, and scope changes" _
+        )
+        
+    AddBulletsSlide pptPres, 9, _
+        "Gap Closure Plan (Examples)", _
+        Array( _
+            "ERT: project-manage stand-up with governance and standards alignment", _
+            "Regulated Waste: confirm ownership model and document process + reporting", _
+            "Risk Register: monthly updates for Tier 1 sites; escalate top risks through steering committee" _
+        )
+        
+    AddBulletsSlide pptPres, 10, _
+        "Measurable Business Objectives (MBOs / KPIs)", _
+        Array( _
+            "100% OCP reviews completed; 95% closure of high-risk findings within 90 days", _
+            "100% completion of required safety training (tracked centrally)", _
+            "Monthly risk register updates for Tier 1 sites", _
+            "100% RCA completed within defined SLA", _
+            "Steering committee monthly; dashboard quarterly; zero regulatory citations goal" _
+        )
+        
+    AddBulletsSlide pptPres, 11, _
+        "Decisions & Next Steps (Leadership Alignment Needed)", _
+        Array( _
+            "Confirm ownership model for ERT and regulated waste", _
+            "Approve scope clarification approach tied to SOW", _
+            "Agree on dashboard metrics and reporting cadence", _
+            "Determine if scope changes require contract amendment or added funding" _
+        )
+        
+    AddBulletsSlide pptPres, 12, _
+        "Conclusion: Main Takeaways", _
+        Array( _
+            "Governance and alignment initiative—not scope expansion by default", _
+            "Anchor delivery to SOW and reduce compliance risk", _
+            "Clear ownership + standardized reporting strengthens collaboration", _
+            "Outcome: measurable performance and better risk-controlled operations" _
+        )
+    
+    MsgBox "Simple EHS Strategy deck created successfully (" & pptPres.Slides.Count & " slides).", vbInformation
+
+End Sub
+
+
+'=========================================================
+' Helper: Add Title + Bullet Slide (No Custom Formatting)
+'=========================================================
+Private Sub AddBulletsSlide(ByVal pres As PowerPoint.Presentation, _
+                            ByVal slideIndex As Long, _
+                            ByVal titleText As String, _
+                            ByVal bullets As Variant)
+
+    Dim sld As PowerPoint.Slide
+    Dim i As Long
+    Dim bodyText As String
+    
+    Set sld = pres.Slides.Add(slideIndex, ppLayoutText)
+    
+    sld.Shapes.Title.TextFrame.TextRange.Text = titleText
+    
+    bodyText = ""
+    For i = LBound(bullets) To UBound(bullets)
+        If i = 0 Then
+            bodyText = bullets(i)
+        Else
+            bodyText = bodyText & vbCrLf & bullets(i)
+        End If
+    Next i
+    
+    sld.Shapes.Placeholders(2).TextFrame.TextRange.Text = bodyText
+    
+    ' Let PowerPoint apply default bullet formatting
+    sld.Shapes.Placeholders(2).TextFrame.TextRange.ParagraphFormat.Bullet.Visible = True
+
+End Sub
+
+
